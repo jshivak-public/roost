@@ -1,12 +1,11 @@
 # Roost — student subleases, one swipe away
 
-A responsive UIUC marketplace built with Vite, React, TypeScript, Tailwind CSS, React Router, Motion, Lucide, and shadcn-style Radix UI primitives. Nothing is deployed automatically.
+A responsive UIUC student sublease marketplace and management portal built with Vite, React, TypeScript, Tailwind CSS, React Router, Motion, Lucide, and Radix UI. This is a client-side demo with seeded listings, deterministic lifestyle matching, and simulated sublease management; no live accounts, payments or contracts are created.
 
 ## Run locally
 
 ```powershell
-cd C:\Users\jimsh\apartment_tinder
-npm install
+npm ci
 npm run dev
 ```
 
@@ -57,7 +56,7 @@ Campus configuration and semester date presets live in `src/data/config.ts`. Dis
 
 The current app is intentionally a complete **local demo**, even if environment variables are supplied. Setting credentials alone does not enable a production backend.
 
-1. Create a Supabase project, copy `.env.example` to `.env.local`, and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to the project URL and public anon/publishable key. Never put a service-role key in any `VITE_` variable.
+1. Create a Supabase project, create `.env.local`, and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to the project URL and public anon/publishable key. Never put a service-role key in any `VITE_` variable.
 2. Create universities, profiles, listings, listing_photos, lifestyle_preferences, saved_listings, swipes, conversations, conversation_participants, messages, reports, and future listing_boosts tables. Use auth user IDs for ownership and foreign keys/indexes for campus, owner, date, and conversation queries.
 3. Deploy and test RLS: only owners may mutate listings and preferences; only participants may read/write private messages; only a user may access their saves and swipes. Scope listing queries to campus and active status. Do not make private emails public.
 4. Implement university-domain validation on a trusted server and Supabase Auth email confirmation. Set verified status from confirmed server-owned identity, never from a client-editable field. Configure redirect URLs for local and Vercel environments.
@@ -68,16 +67,15 @@ See `docs/backend-plan.md` for the data model and authorization boundaries. No l
 
 ## Vercel
 
-Import this repository into Vercel when ready. Choose Vite, build command `npm run build`, output directory `dist`, and install command `npm install`. `vercel.json` provides SPA fallback routing so listing, profile, and other deep links survive refresh. Configure public Supabase environment values only after implementing the backend adapter. `.env*` is ignored except the blank example. No localhost API dependencies are embedded in the production app.
+Import this repository into Vercel when ready. Choose Vite, build command `npm run build`, output directory `dist`, and install command `npm install`. `vercel.json` provides SPA fallback routing so listing, profile, and other deep links survive refresh. Configure public Supabase environment values only after implementing the backend adapter. Keep `.env.local` out of Git. No localhost API dependencies are embedded in the production app.
 
 ## Accessibility and checks
 
 Semantic navigation, labeled form controls, visible focus rings, Radix focus-trapped dialogs, reduced-motion support, button alternatives to swipe, accessible photo reorder buttons, mobile bottom navigation, empty states, and persistence-error feedback are included. Automated tests cover deterministic matching, missing data, hard deal breakers, calendar containment, compound filters, campus isolation, and reversible swipe/save state.
-# Sublease management portal
+## Sublease management portal
 
 Open `/portal` after `npm run dev`, or choose **My Subleases** in Profile. The portal includes role-aware balances, external payment reporting and acknowledgment, checkout/autopay previews, shared requests, session-only documents, calendar, mutually accepted term changes, private local invitations, and deposit tracking.
 
 Use the account menu to switch fictional participants. Alex is a subtenant at Campustown and a leaseholder at Green Street. Structured demo state persists in a separate browser storage key; uploaded files disappear on reload or leaving the portal. There is no live authentication, money movement, email delivery, escrow, or legal signature service.
 
 See [portal launch notes](docs/portal-launch.md) for persistence details, testing, provider evaluation, and the required steps before a live-money launch.
-
